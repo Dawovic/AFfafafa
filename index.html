@@ -6,11 +6,10 @@
     <meta name="description" content="Анархокапитализм — философия индивидуальной свободы, частной собственности и добровольного взаимодействия.">
     <title>Анархокапитализм — философия свободы</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad:wght@100..400&display=swap" rel="stylesheet">
 
     <style>
-      
         :root {
             --bg: #090b0e;
             --surface: #11151b;
@@ -21,8 +20,7 @@
             --accent-light: #E58A8D;
             --border: rgba(255, 255, 255, 0.09);
         }
-        
-    
+
         * {
             margin: 0;
             padding: 0;
@@ -34,16 +32,13 @@
         }
 
         body {
-          font-family: "Playwrite FR Trad", cursive;
+            font-family: "Playwrite FR Trad", cursive;
             background:
                 radial-gradient(ellipse at 50% 0%, rgba(214, 179, 106, 0.09), transparent 45%),
                 var(--bg);
-            color: black;
+            color: var(--text);
             line-height: 1.7;
-
-}
-
-
+        }
 
         a {
             color: inherit;
@@ -57,7 +52,7 @@
 
         /* ШАПКА */
 
-        header {
+        body > header {
             border-bottom: 1px solid var(--border);
             background: rgba(9, 11, 14, 0.8);
         }
@@ -331,6 +326,100 @@
             margin: 0 auto;
         }
 
+        /* ФОРМА ОБРАТНОЙ СВЯЗИ */
+
+        .contact-form {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 36px;
+            background: linear-gradient(145deg, var(--surface-light), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-light);
+            font-size: 13px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: var(--muted);
+            opacity: 0.7;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(187, 52, 47, 0.25);
+        }
+
+        .form-group input.invalid {
+            border-color: #ff5a5a;
+        }
+
+        .form-error {
+            display: none;
+            margin-top: 6px;
+            color: #ff7b7b;
+            font-size: 12px;
+        }
+
+        .form-group input.invalid + .form-error {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .form-success {
+            display: none;
+            margin-top: 20px;
+            padding: 14px 16px;
+            border: 1px solid rgba(80, 200, 120, 0.5);
+            border-radius: 12px;
+            color: #7be3a0;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
         /* ПОДВАЛ */
 
         footer {
@@ -401,11 +490,239 @@
                 padding: 30px 20px;
             }
 
+            .contact-form {
+                padding: 24px 18px;
+            }
+
             .footer-content {
                 flex-direction: column;
                 text-align: center;
             }
         }
+    
+        /* ===== Стили, перенесённые из body ===== */
+    #page-scroll-controls {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 9999;
+    }
+
+    #page-scroll-controls button {
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(229, 138, 141, 0.65);
+        border-radius: 50%;
+        background: #BB342F;
+        color: #ffffff;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    #page-scroll-controls button:hover {
+        background: #E58A8D;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 550px) {
+        #page-scroll-controls {
+            right: 14px;
+            bottom: 14px;
+        }
+
+        #page-scroll-controls button {
+            width: 44px;
+            height: 44px;
+        }
+    }
+
+    #theme-switcher {
+        position: fixed;
+        top: 18px;
+        right: 22px;
+        z-index: 10000;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 7px;
+        border: 1px solid rgba(187, 52, 47, 0.45);
+        border-radius: 30px;
+        background: rgba(9, 11, 14, 0.92);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    #theme-switcher button {
+        border: 0;
+        border-radius: 20px;
+        padding: 8px 11px;
+        background: transparent;
+        color: #f1f3f5;
+        font: 600 11px Arial, sans-serif;
+        letter-spacing: 0.7px;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #theme-switcher button:hover,
+    #theme-switcher button[aria-pressed="true"] {
+        background: #BB342F;
+        color: #ffffff;
+    }
+
+    /* Светлая тема */
+    body[data-theme="light"] {
+        --bg: #f3f5f7;
+        --surface: #ffffff;
+        --surface-light: #e9edf1;
+        --text: #20252b;
+        --muted: #596574;
+        --accent: #b83232;
+        --accent-light: #a52f38;
+        --border: rgba(20, 30, 40, 0.14);
+        background: radial-gradient(ellipse at 50% 0%, rgba(187, 52, 47, 0.07), transparent 45%), var(--bg);
+        color: var(--text);
+    }
+
+    body[data-theme="light"] > header {
+        background: rgba(255, 255, 255, 0.94);
+    }
+
+    body[data-theme="light"] .hero h1,
+    body[data-theme="light"] .section-heading h2,
+    body[data-theme="light"] .about-text h2,
+    body[data-theme="light"] .discussion h2,
+    body[data-theme="light"] .card h3 {
+        color: var(--text);
+    }
+
+    body[data-theme="light"] .about {
+        background: rgba(20, 30, 40, 0.025);
+    }
+
+    body[data-theme="light"] .discussion {
+        background: linear-gradient(135deg, #ffffff, #e9edf1);
+    }
+
+    body[data-theme="light"] .form-group input {
+        background: #ffffff;
+    }
+
+    body[data-theme="light"] #theme-switcher {
+        background: rgba(255, 255, 255, 0.96);
+    }
+
+    body[data-theme="light"] #theme-switcher button {
+        color: #26313b;
+    }
+
+    body[data-theme="light"] #theme-switcher button:hover,
+    body[data-theme="light"] #theme-switcher button[aria-pressed="true"] {
+        color: #ffffff;
+        background: #b83232;
+    }
+
+    /* ALIEN: ядерно-зелёная тема */
+    body[data-theme="alien"] {
+        --bg: #020a03;
+        --surface: #07170a;
+        --surface-light: #0c2410;
+        --text: #d8ffd9;
+        --muted: #91c99a;
+        --accent: #39ff14;
+        --accent-light: #8cff65;
+        --border: rgba(57, 255, 20, 0.25);
+        background: radial-gradient(ellipse at 50% 0%, rgba(57, 255, 20, 0.16), transparent 48%), var(--bg);
+        color: var(--text);
+    }
+
+    body[data-theme="alien"] > header {
+        background: rgba(2, 10, 3, 0.94);
+    }
+
+    body[data-theme="alien"] .hero h1,
+    body[data-theme="alien"] .section-heading h2,
+    body[data-theme="alien"] .about-text h2,
+    body[data-theme="alien"] .discussion h2,
+    body[data-theme="alien"] .card h3 {
+        color: var(--text);
+    }
+
+    body[data-theme="alien"] .about {
+        background: rgba(57, 255, 20, 0.035);
+    }
+
+    body[data-theme="alien"] .discussion {
+        background: linear-gradient(135deg, #0b1d0d, #041006);
+        box-shadow: 0 0 24px rgba(57, 255, 20, 0.08);
+    }
+
+    body[data-theme="alien"] .submit-btn {
+        color: #001500;
+    }
+
+    body[data-theme="alien"] #theme-switcher {
+        border-color: rgba(57, 255, 20, 0.65);
+        background: rgba(2, 10, 3, 0.96);
+        box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
+    }
+
+    body[data-theme="alien"] #theme-switcher button {
+        color: #caffc4;
+    }
+
+    body[data-theme="alien"] #theme-switcher button:hover,
+    body[data-theme="alien"] #theme-switcher button[aria-pressed="true"] {
+        color: #001500;
+        background: #39ff14;
+    }
+
+    body[data-theme="alien"] #page-scroll-controls button {
+        color: #001500;
+        background: #39ff14;
+        border-color: #8cff65;
+        box-shadow: 0 0 14px rgba(57, 255, 20, 0.3);
+    }
+
+    @media (max-width: 550px) {
+        #theme-switcher {
+            top: 10px;
+            right: 10px;
+            gap: 3px;
+            padding: 5px;
+        }
+
+        #theme-switcher button {
+            padding: 7px 8px;
+            font-size: 10px;
+        }
+    }
+
+    body {
+        background-image:
+            linear-gradient(rgba(9, 11, 14, 0.88), rgba(9, 11, 14, 0.88)),
+            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    body[data-theme="light"] {
+        background-image:
+            linear-gradient(rgba(243, 245, 247, 0.86), rgba(243, 245, 247, 0.86)),
+            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
+    }
+
+    body[data-theme="alien"] {
+        background-image:
+            linear-gradient(rgba(2, 10, 3, 0.84), rgba(2, 10, 3, 0.84)),
+            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
+    }
     </style>
 </head>
  <!-- my prompt -->
@@ -421,6 +738,7 @@
                 <a href="#ideas">Идеи</a>
                 <a href="#about">Философия</a>
                 <a href="#figures">Мыслители</a>
+                <a href="#contact">Форма</a>
             </nav>
         </div>
     </header>
@@ -456,20 +774,20 @@
         <section class="section" id="ideas">
             <div class="container">
 
-                <div class="section-heading">
+                <header class="section-heading">
                     <div class="small-title">Основные концепции</div>
                     <h2>Три фундаментальные идеи</h2>
                     <p>
                         Основные принципы, на которых строится философия анархокапитализма.
                     </p>
-                </div>
+                </header>
 
                 <div class="cards">
 
                     <article class="card">
                         <div class="card-number">01 / АНАРХИЯ</div>
 
-<img
+                        <img
                             src="https://plus.unsplash.com/premium_photo-1733317213866-f52372f2921f?q=80&amp;w=1193&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D"
                             alt="Фотография для раздела «Анархия»"
                             loading="eager"
@@ -484,7 +802,6 @@
                             на применение принуждения. Общественные услуги, согласно
                             этой концепции, могут предоставляться добровольно и
                             конкурирующими организациями. На самом деле неибежное создание госсударство ведь люди не могут жит чисто по себе в начале они будут создавать союз или обьедение районов/микро район и это начало в конечном итоге будет государтство
-                      
                         </p>
                     </article>
 
@@ -492,7 +809,7 @@
                     <article class="card">
                         <div class="card-number">02 / ЭКОНОМИКА</div>
 
-<img
+                        <img
                             src="https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a?q=80&amp;w=1255&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D"
                             alt="Иллюстрация к свободному рынку"
                             loading="lazy"
@@ -513,11 +830,11 @@
                     <article class="card">
                         <div class="card-number">03 / СВОБОДА</div>
 
-<img
+                        <img
                             src="https://images.unsplash.com/photo-1526393771783-4d5878b4bea8?q=80&amp;w=735&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D"
                             alt="Иллюстрация к либертарианству"
                             loading="lazy"
-                            style="display:block; width:100%; height:180px; object-fit:cover; border-radius:12px; margin:18px 0 20px;"
+                            style="display:block; width:100%; max-width:100%; height:180px; object-fit:cover; border-radius:12px; margin:18px 0 20px;"
                         >
 
                         <h3>Либертарианство</h3>
@@ -575,7 +892,7 @@
                     </div>
 
 
-                    <div class="principle-box">
+                    <section class="principle-box">
 
                         <h3>Ключевые принципы</h3>
 
@@ -604,7 +921,7 @@
                             Возможность разных организаций предлагать товары и услуги без государственной монополии.
                         </div>
 
-                    </div>
+                    </section>
 
                 </div>
             </div>
@@ -616,7 +933,7 @@
         <section class="section" id="figures">
             <div class="container">
 
-                <div class="section-heading">
+                <header class="section-heading">
                     <div class="small-title">Интеллектуальная история</div>
 
                     <h2>Главные мыслители</h2>
@@ -625,7 +942,7 @@
                         Философы и экономисты, оказавшие значительное влияние
                         на развитие анархокапиталистической мысли.
                     </p>
-                </div>
+                </header>
 
 
                 <div class="figures">
@@ -737,6 +1054,43 @@
             </div>
         </section>
 
+
+        <!-- ФОРМА: ИМЯ, EMAIL, КНОПКА ОТПРАВИТЬ -->
+
+        <section class="section" id="contact">
+            <div class="container">
+
+                <header class="section-heading">
+                    <div class="small-title">Обратная связь</div>
+                    <h2>Напишите нам</h2>
+                    <p>Оставьте своё имя и Email, и мы свяжемся с вами.</p>
+                </header>
+
+                <form class="contact-form" id="contact-form" novalidate>
+
+                    <div class="form-group">
+                        <label for="user-name">Имя</label>
+                        <input type="text" id="user-name" name="name" placeholder="Введите ваше имя" autocomplete="name" required>
+                        <div class="form-error">Введите имя.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-email">Email</label>
+                        <input type="email" id="user-email" name="email" placeholder="example@mail.com" autocomplete="email" required>
+                        <div class="form-error">Введите корректный Email.</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Отправить</button>
+
+                    <div class="form-success" id="form-success" role="status">
+                        Спасибо! Данные отправлены.
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
     </main>
 
 
@@ -754,7 +1108,7 @@
             </div>
 
             <div>
-                <span>LIBERTY & PROPERTY</span>
+                <span>LIBERTY &amp; PROPERTY</span>
             </div>
 
         </div>
@@ -762,48 +1116,6 @@
 
 
 <!-- ADDED: page scroll buttons -->
-<style>
-    #page-scroll-controls {
-        position: fixed;
-        right: 24px;
-        bottom: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        z-index: 9999;
-    }
-
-    #page-scroll-controls button {
-        width: 48px;
-        height: 48px;
-        border: 1px solid rgba(229, 138, 141, 0.65);
-        border-radius: 50%;
-        background: #BB342F;
-        color: #ffffff;
-        font-size: 24px;
-        cursor: pointer;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    #page-scroll-controls button:hover {
-        background: #E58A8D;
-        transform: translateY(-2px);
-    }
-
-    @media (max-width: 550px) {
-        #page-scroll-controls {
-            right: 14px;
-            bottom: 14px;
-        }
-
-        #page-scroll-controls button {
-            width: 44px;
-            height: 44px;
-        }
-    }
-</style>
-
 <div id="page-scroll-controls">
     <button type="button" aria-label="Прокрутить страницу вверх"
         title="Вверх"
@@ -816,161 +1128,6 @@
 
 
 <!-- ADDED: dark / light / alien theme switcher -->
-<style>
-    #theme-switcher {
-        position: fixed;
-        top: 18px;
-        right: 22px;
-        z-index: 10000;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 7px;
-        border: 1px solid rgba(187, 52, 47, 0.45);
-        border-radius: 30px;
-        background: rgba(9, 11, 14, 0.92);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-    }
-
-    #theme-switcher button {
-        border: 0;
-        border-radius: 20px;
-        padding: 8px 11px;
-        background: transparent;
-        color: #f1f3f5;
-        font: 600 11px Arial, sans-serif;
-        letter-spacing: 0.7px;
-        cursor: pointer;
-        transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    #theme-switcher button:hover,
-    #theme-switcher button[aria-pressed="true"] {
-        background: #BB342F;
-        color: #ffffff;
-    }
-
-    /* Светлая тема */
-    body[data-theme="light"] {
-        --bg: #f3f5f7;
-        --surface: #ffffff;
-        --surface-light: #e9edf1;
-        --text: #20252b;
-        --muted: #596574;
-        --accent: #b83232;
-        --accent-light: #a52f38;
-        --border: rgba(20, 30, 40, 0.14);
-        background: radial-gradient(ellipse at 50% 0%, rgba(187, 52, 47, 0.07), transparent 45%), var(--bg);
-        color: var(--text);
-    }
-
-    body[data-theme="light"] header {
-        background: rgba(255, 255, 255, 0.94);
-    }
-
-    body[data-theme="light"] .hero h1,
-    body[data-theme="light"] .section-heading h2,
-    body[data-theme="light"] .about-text h2,
-    body[data-theme="light"] .discussion h2,
-    body[data-theme="light"] .card h3 {
-        color: var(--text);
-    }
-
-    body[data-theme="light"] .about {
-        background: rgba(20, 30, 40, 0.025);
-    }
-
-    body[data-theme="light"] .discussion {
-        background: linear-gradient(135deg, #ffffff, #e9edf1);
-    }
-
-    body[data-theme="light"] #theme-switcher {
-        background: rgba(255, 255, 255, 0.96);
-    }
-
-    body[data-theme="light"] #theme-switcher button {
-        color: #26313b;
-    }
-
-    body[data-theme="light"] #theme-switcher button:hover,
-    body[data-theme="light"] #theme-switcher button[aria-pressed="true"] {
-        color: #ffffff;
-        background: #b83232;
-    }
-
-    /* ALIEN: ядерно-зелёная тема */
-    body[data-theme="alien"] {
-        --bg: #020a03;
-        --surface: #07170a;
-        --surface-light: #0c2410;
-        --text: #d8ffd9;
-        --muted: #91c99a;
-        --accent: #39ff14;
-        --accent-light: #8cff65;
-        --border: rgba(57, 255, 20, 0.25);
-        background: radial-gradient(ellipse at 50% 0%, rgba(57, 255, 20, 0.16), transparent 48%), var(--bg);
-        color: var(--text);
-    }
-
-    body[data-theme="alien"] header {
-        background: rgba(2, 10, 3, 0.94);
-    }
-
-    body[data-theme="alien"] .hero h1,
-    body[data-theme="alien"] .section-heading h2,
-    body[data-theme="alien"] .about-text h2,
-    body[data-theme="alien"] .discussion h2,
-    body[data-theme="alien"] .card h3 {
-        color: var(--text);
-    }
-
-    body[data-theme="alien"] .about {
-        background: rgba(57, 255, 20, 0.035);
-    }
-
-    body[data-theme="alien"] .discussion {
-        background: linear-gradient(135deg, #0b1d0d, #041006);
-        box-shadow: 0 0 24px rgba(57, 255, 20, 0.08);
-    }
-
-    body[data-theme="alien"] #theme-switcher {
-        border-color: rgba(57, 255, 20, 0.65);
-        background: rgba(2, 10, 3, 0.96);
-        box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
-    }
-
-    body[data-theme="alien"] #theme-switcher button {
-        color: #caffc4;
-    }
-
-    body[data-theme="alien"] #theme-switcher button:hover,
-    body[data-theme="alien"] #theme-switcher button[aria-pressed="true"] {
-        color: #001500;
-        background: #39ff14;
-    }
-
-    body[data-theme="alien"] #page-scroll-controls button {
-        color: #001500;
-        background: #39ff14;
-        border-color: #8cff65;
-        box-shadow: 0 0 14px rgba(57, 255, 20, 0.3);
-    }
-
-    @media (max-width: 550px) {
-        #theme-switcher {
-            top: 10px;
-            right: 10px;
-            gap: 3px;
-            padding: 5px;
-        }
-
-        #theme-switcher button {
-            padding: 7px 8px;
-            font-size: 10px;
-        }
-    }
-</style>
-
 <div id="theme-switcher" role="group" aria-label="Выбор цветовой темы">
     <button type="button" data-theme-choice="dark" aria-pressed="true">DARK</button>
     <button type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button>
@@ -999,30 +1156,51 @@
 <!-- END ADDED: theme switcher -->
 
 
+<!-- ADDED: form validation and submit -->
+<script>
+    (function () {
+        const form = document.getElementById("contact-form");
+        const nameInput = document.getElementById("user-name");
+        const emailInput = document.getElementById("user-email");
+        const success = document.getElementById("form-success");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            success.classList.remove("visible");
+
+            const nameValid = nameInput.value.trim().length > 0;
+            const emailValid = emailPattern.test(emailInput.value.trim());
+
+            nameInput.classList.toggle("invalid", !nameValid);
+            emailInput.classList.toggle("invalid", !emailValid);
+
+            if (!nameValid || !emailValid) {
+                return;
+            }
+
+            // Здесь можно отправить данные на сервер, например:
+            // fetch("/api/send", {
+            //     method: "POST",
+            //     headers: { "Content-Type": "application/json" },
+            //     body: JSON.stringify({ name: nameInput.value.trim(), email: emailInput.value.trim() })
+            // });
+
+            success.classList.add("visible");
+            form.reset();
+        });
+
+        [nameInput, emailInput].forEach(function (input) {
+            input.addEventListener("input", function () {
+                input.classList.remove("invalid");
+            });
+        });
+    })();
+</script>
+<!-- END ADDED: form validation and submit -->
+
+
 <!-- ADDED: anarcho-capitalist flag background -->
-<style>
-    body {
-        background-image:
-            linear-gradient(rgba(9, 11, 14, 0.88), rgba(9, 11, 14, 0.88)),
-            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
-    }
-
-    body[data-theme="light"] {
-        background-image:
-            linear-gradient(rgba(243, 245, 247, 0.86), rgba(243, 245, 247, 0.86)),
-            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
-    }
-
-    body[data-theme="alien"] {
-        background-image:
-            linear-gradient(rgba(2, 10, 3, 0.84), rgba(2, 10, 3, 0.84)),
-            url("https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_Anarcho-capitalism.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original");
-    }
-</style>
 <!-- END ADDED: anarcho-capitalist flag background -->
 
 </body>
